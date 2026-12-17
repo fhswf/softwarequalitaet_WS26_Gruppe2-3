@@ -1,3 +1,5 @@
+# Implementiert von: TNKR, JSOS
+
 """
 TDD Kata: FizzBuzz
 Implementieren Sie die FizzBuzz-Funktion mit Test-Driven Development

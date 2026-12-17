@@ -1,48 +1,33 @@
-"""
-TDD-Template für FizzBuzz Kata
-==============================
+# Implementiert von: TNKR, JSOS
 
-TODO: Team A - Entwickelt FizzBuzz mit TDD!
+"""
+Tests für die FizzBuzz-Kata
 
 FizzBuzz-Regeln:
 - Zahl durch 3 teilbar → "Fizz"  
 - Zahl durch 5 teilbar → "Buzz"
 - Zahl durch 3 UND 5 teilbar → "FizzBuzz"
 - Sonst → Zahl als String
-
-TDD-Prozess: RED → GREEN → REFACTOR → wiederholen!
-
-Autorschaft dokumentieren: Wer hat welchen TDD-Schritt gemacht?
 """
 
 import pytest
 
-# TODO: Team A - Import nach erster Implementierung:
 from ..Code.fizzbuzz_kata import fizzbuzz
 
 
 class TestFizzBuzzTDD:
-    """
-    TODO: Team A - Entwickelt FizzBuzz mit TDD!
-
-    Tipps:
-    - Startet mit dem einfachsten Test
-    - Schreibt minimalen Code zum Bestehen
-    - Refaktoriert wenn nötig
-    - Ein Test nach dem anderen!
-    """
-
-    def test_placeholder_start_here(self):
-        # TDD-Autor: Torben Krüger 31.10.2026 13:10 Uhr
-
+    # RED von TNKR: Je ein Testfall für 1, 3, 5 und 15.
+    # GREEN von TNKR und JSOS: Zuerst Vielfache von 15 prüfen.
+    # REFACTOR von TNKR und JSOS: Fizz und Buzz getrennt anhängen.
+    def test_basic_cases(self):
         assert fizzbuzz(1) == "1"
         assert fizzbuzz(3) == "Fizz"
         assert fizzbuzz(5) == "Buzz"
         assert fizzbuzz(15) == "FizzBuzz"
-        
+
 
 class TestFizzBuzzErweitert:
-    # TDD-Autor: Torben Krüger 31.10.2026 13:15 Uhr
+    # Erweiterte Tests von JSOS am 31.10.2026 um 13:15 Uhr
     @pytest.mark.parametrize(
         ("number", "expected"),
         [
@@ -85,9 +70,9 @@ class TestFizzBuzzErweitert:
 TDD-Fortschritt dokumentieren:
 
 Test 1: Fizzbuzz Happy path - Autor: Torben Krüger - 31.10.2026 13:10 Uhr Zeit: 5 Minuten
-Implementation 1: [Minimale Lösung] - Zeit: 3 Min
-1. Zahl 1 übergeben -> erawrtete Ausgabe "1", weil die Zahl nicht durch 3 oder 5 teilbar ist
-2. Zahl 3 übergebne -> erwartete Ausgabe "Fizz", weil 3 durch 3 teilbar ist
+Implementation 1: Teilbarkeit durch 15, 3 und 5 geprüft - Zeit: 3 Min
+1. Zahl 1 übergeben -> erwartete Ausgabe "1", weil die Zahl nicht durch 3 oder 5 teilbar ist
+2. Zahl 3 übergeben -> erwartete Ausgabe "Fizz", weil 3 durch 3 teilbar ist
 3. Zahl 5 übergeben -> erwartete Ausgabe "Buzz", weil 5 durch 5 teilbar ist
 4. Zahl 15 übergeben -> erwartete Ausgabe "FizzBuzz", weil 15 durch 3 und 5 teilbar ist
 
@@ -98,7 +83,7 @@ Test 2: Edgecase - Autor: Jonas Oberste-Berghaus - 31.10.2026 13:15 Uhr Zeit: 10
 - Vielfache von 3 und 5 (15, 30, 45): Ausgabe ist "FizzBuzz".
 - Randfälle (0, -3, -5, -15): Ausgabe ist "FizzBuzz", "Fizz", "Buzz", "FizzBuzz".
 - Große Zahl (1_000_000_005): Ausgabe ist "FizzBuzz".
-- Zahl als string ("3"): TypeError 
+- Zahl als String ("3"): TypeError
 
 
 Refactoring: redundante If-Abfrage entfernt - Zeit: 3 Minuten

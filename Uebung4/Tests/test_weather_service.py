@@ -1,13 +1,7 @@
+# Implementiert von: JSOS
+
 """
-TDD-Template für Weather-API Service
-====================================
-
-TODO: Team A - Implementiert get_weather_category() testgetrieben!
-
-Aufgabe:
-- Funktion ruft Weather-API auf (mocken!)
-- Extrahiert Temperatur aus JSON
-- Gibt Kategorie zurück basierend auf Temperatur
+Tests für den Weather-API Service
 
 Temperatur-Kategorien:
 - < 0°C:      "frostgefahr"
@@ -16,10 +10,6 @@ Temperatur-Kategorien:
 - 16-24°C:    "angenehm"
 - 25-30°C:    "warm"
 - > 30°C:     "heiß"
-
-TDD-Prozess: RED → GREEN → REFACTOR → wiederholen!
-
-Dokumentiert eure Autorschaft: Wer hat welchen TDD-Schritt gemacht?
 """
 
 import pytest
@@ -29,18 +19,9 @@ from ..Code.weather_service import get_weather_category
 
 
 class TestWeatherService:
-    """
-    Tests für Weather-API Service
-    
-    TDD-Vorgehen:
-    1. Test schreiben (RED)
-    2. Minimale Implementierung (GREEN)
-    3. Refactoring
-    """
-    
+    # RED von JSOS um 10:18 Uhr: Berlin mit 20 °C testen.
+    # GREEN von JSOS um 10:20 Uhr: Temperatur auslesen und einordnen.
     def test_angenehm(self):
-        """TDD-Zyklus 1: RED von JSOS um 10:18 Uhr
-        Temperatur 20 °C wird als angenehm eingestuft."""
         with patch("requests.get") as mock_get:
             mock_get.return_value.json.return_value = {"temperature": 20}
 
@@ -52,9 +33,7 @@ class TestWeatherService:
                 timeout=5,
             )
 
-    # TODO: Team A - Weitere Tests für alle Temperaturkategorien hinzufügen!
-
-
+    # REFACTOR von JSOS: Alle Kategorien mit pytest.mark.parametrize testen.
     @pytest.mark.parametrize(
         ("temperature", "expected_category"),
         [

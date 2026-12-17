@@ -1,8 +1,8 @@
+# Implementiert von: JSOS
+
 """
 Implementierung: Weather-API Service
 ====================================
-
-TODO: Team A - Implementiert get_weather_category() hier!
 
 Die Funktion soll:
 1. Weather-API aufrufen (in Tests gemockt)
@@ -13,7 +13,6 @@ Hinweise:
 - Nutzt requests.get() für API-Aufrufe
 - API-URL: https://api.weather.com/current?city={city}
 - Response-Format: {"temperature": 20}
-- Startet mit minimalster Implementierung!
 """
 
 import requests
@@ -35,18 +34,6 @@ def get_weather_category(city: str) -> str:
         - "warm" (25-30°C)
         - "heiß" (> 30°C)
     """
-    # TODO: Team A - Implementierung hier!
-    # Tipp: Startet mit einfachstem Fall (z.B. nur "angenehm" zurückgeben)
-    # Erweitert schrittweise basierend auf Tests!
-    # 
-    # API-Call-Code:
-    # url = f"https://api.weather.com/current?city={city}"
-    # response = requests.get(url, timeout=5)
-    # response.raise_for_status()
-    # data = response.json()
-    # temperature = data.get("temperature")
-
-    # Zyklus 2: GREEN von JSOS um 10:20 Uhr - Implementierung hinzugefügt
     url = f"https://api.weather.com/current?city={city}"
     response = requests.get(url, timeout=5)
     response.raise_for_status()
